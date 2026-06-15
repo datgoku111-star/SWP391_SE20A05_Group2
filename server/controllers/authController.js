@@ -1,31 +1,43 @@
 // server/controllers/authController.js
-import authDao from '../dao/authDao.js';
+import jwt from 'jsonwebtoken'
+import authDao from '../dao/authDao.js'
+import userDao from '../dao/userDao.js'
+
+const JWT_SECRET = process.env.JWT_SECRET || 'hotel_management_secret'
 
 class AuthController {
     async login(req, res) {
         try {
             const { username, password } = req.body;
 
-            // 1. Kiểm tra xem người dùng có nhập đủ không
             if (!username || !password) {
-                return res.status(400).json({ message: 'Vui lòng nhập đầy đủ tài khoản và mật khẩu!' });
+                return res.status(400).json({ message: 'Vui l�ng nh?p d?y d? t�i kho?n v� m?t kh?u!' });
             }
 
-            // 2. Tìm tài khoản trong Database thông qua tầng DAO
             const account = await authDao.findAccountByUsername(username);
-
-            // 3. Kiểm tra tài khoản và mật khẩu (So sánh chuỗi thô trực tiếp)
             if (!account || account.password !== password) {
-                return res.status(401).json({ message: 'Tài khoản hoặc mật khẩu không chính xác!' });
+                return res.status(401).json({ message: 'T�i kho?n ho?c m?t kh?u kh�ng ch�nh x�c!' });
             }
 
-            // 4. Đăng nhập thành công -> Trả về thông tin quyền hạn (role)
+            const user = await userDao.findById(account.account_id);
+            const type = user?.type || 'Employee';
+            const payload = {
+                id: account.account_id,
+                username: account.username,
+                role: account.role,
+                type,
+            };
+
+            const token = jwt.sign(payload, JWT_SECRET, { expiresIn: '8h' });
+
             return res.status(200).json({
-                message: 'Đăng nhập thành công!',
+                message: '�ang nh?p th�nh c�ng!',
+                token,
                 account: {
                     id: account.account_id,
                     username: account.username,
-                    role: account.role
+                    role: account.role,
+                    type,
                 }
             });
 
