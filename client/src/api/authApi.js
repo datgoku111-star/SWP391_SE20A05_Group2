@@ -40,6 +40,11 @@ export async function loginAPI(credentials) {
   return response.data
 }
 
+export async function registerAPI(userData) {
+  const response = await apiClient.post('/auth/register', userData)
+  return response.data
+}
+
 export async function register(userData) {
   return request('/auth/register', {
     method: 'POST',
