@@ -8,16 +8,11 @@ import roomRoutes from './routes/roomRoutes.js';
 dotenv.config(); 
 const app = express();
 
-// Custom CORS handler to reflect the request Origin and allow credentials
-app.use((req, res, next) => {
-    const origin = req.headers.origin || 'http://localhost:5173';
-    res.header('Access-Control-Allow-Origin', origin);
-    res.header('Access-Control-Allow-Credentials', 'true');
-    res.header('Access-Control-Allow-Methods', 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS');
-    res.header('Access-Control-Allow-Headers', req.headers['access-control-request-headers'] || 'Content-Type, Authorization');
-    if (req.method === 'OPTIONS') return res.sendStatus(204);
-    next();
-});
+// Use standard CORS middleware so frontend requests from Vite are accepted.
+app.use(cors({
+    origin: 'http://localhost:5173',
+    credentials: true,
+}));
 app.use(express.json()); 
 
 connectDB();
