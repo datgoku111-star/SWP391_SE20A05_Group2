@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { loginAPI } from '../../api/authApi';
 import '../Auth/Login.css';
 
@@ -135,9 +136,9 @@ const Login = () => {
                     </form>
 
                     <div style={{ textAlign: 'center', marginTop: '12px' }}>
-                        <a href="/register" style={{ color: '#3b82f6', textDecoration: 'none', fontSize: '0.9rem' }}>
+                        <Link to="/register" style={{ color: '#3b82f6', textDecoration: 'none', fontSize: '0.9rem' }}>
                             Chưa có tài khoản? Đăng ký ngay
-                        </a>
+                        </Link>
                     </div>
                 </div>
             </div>

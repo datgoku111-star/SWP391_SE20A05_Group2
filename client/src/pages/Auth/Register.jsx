@@ -42,8 +42,15 @@ const Register = () => {
     const validateForm = () => {
         const newErrors = {};
 
+        const nameRegex = /^[\p{L} ]+$/u;
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
         if (!formData.fullName.trim()) {
             newErrors.fullName = 'Vui lòng nhập họ và tên';
+        } else if (formData.fullName.length < 3) {
+            newErrors.fullName = 'Họ và tên phải ít nhất 3 ký tự';
+        } else if (!nameRegex.test(formData.fullName)) {
+            newErrors.fullName = 'Họ và tên không được chứa số hoặc ký tự đặc biệt';
         }
 
         if (!formData.username.trim()) {
@@ -54,7 +61,7 @@ const Register = () => {
 
         if (!formData.email.trim()) {
             newErrors.email = 'Vui lòng nhập email';
-        } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+        } else if (!emailRegex.test(formData.email)) {
             newErrors.email = 'Email không hợp lệ';
         }
 

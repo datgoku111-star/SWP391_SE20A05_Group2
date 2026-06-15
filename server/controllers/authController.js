@@ -33,6 +33,33 @@ class AuthController {
             return res.status(500).json({ message: err.message });
         }
     }
+
+    async register(req, res) {
+        try {
+            const { fullName, username, email, password } = req.body;
+
+            if (!fullName || !username || !email || !password) {
+                return res.status(400).json({ message: 'Vui lòng nhập đầy đủ thông tin đăng ký!' });
+            }
+
+            const existingAccount = await authDao.findAccountByUsername(username);
+            if (existingAccount) {
+                return res.status(409).json({ message: 'Tài khoản đã tồn tại. Vui lòng chọn tên khác.' });
+            }
+
+            const newAccount = await authDao.createAccount({ fullName, username, email, password });
+            return res.status(201).json({
+                message: 'Đăng ký thành công!',
+                account: {
+                    id: newAccount.account_id,
+                    username: newAccount.username,
+                    role: newAccount.role
+                }
+            });
+        } catch (err) {
+            return res.status(500).json({ message: err.message });
+        }
+    }
 }
 
 export default new AuthController();

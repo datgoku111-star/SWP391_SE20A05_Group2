@@ -1,17 +1,39 @@
+import { NavLink } from 'react-router-dom';
+
 function Sidebar() {
   return (
     <aside className="app-sidebar">
       <nav>
         <ul>
-          <li>Dashboard</li>
-          <li>Rooms</li>
-          <li>Reservations</li>
-          <li>Services</li>
-          <li>Billing</li>
+          <li>
+            <NavLink to="/dashboard" end>
+              Dashboard
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/dashboard/search-rooms">
+              Rooms
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/dashboard/reservations">
+              Reservations
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/dashboard/services">
+              Services
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/dashboard/billing">
+              Billing
+            </NavLink>
+          </li>
         </ul>
       </nav>
     </aside>
-  )
+  );
 }
 
-export default Sidebar
+export default Sidebar;

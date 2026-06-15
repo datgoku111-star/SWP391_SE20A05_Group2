@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:5000/api'
+const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? '/api'
 console.log('AUTH API BASE_URL=', BASE_URL)
 
 const apiClient = axios.create({
@@ -8,7 +8,6 @@ const apiClient = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
-  // Do not send credentials by default to avoid CORS credential restrictions
   withCredentials: false,
 })
 
