@@ -6,6 +6,7 @@ import { connectDB } from './config/db.js';
 import authRoutes from './routes/authRoutes.js'; 
 import roomRoutes from './routes/roomRoutes.js';
 import profileRoutes from './routes/profileRoutes.js';
+import reservationRoutes from './routes/reservationRoutes.js';
 dotenv.config(); 
 const app = express();
 
@@ -31,6 +32,9 @@ app.use('/api/rooms', roomRoutes); // <-- THÊM DÒNG NÀY (Tất cả các link
 
 // Đăng ký cổng API cho chức năng Profile
 app.use('/api/profile', profileRoutes);
+
+// Đăng ký cổng API cho chức năng Reservation
+app.use('/api/reservations', reservationRoutes);
 
 app.get('/', (req, res) => {
     res.send('🚀 Server Quản lý khách sạn SWP_HSRM đang hoạt động!');

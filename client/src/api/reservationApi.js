@@ -1,52 +1,41 @@
-const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000/api'
-
-async function request(path, options = {}) {
-  const response = await fetch(`${BASE_URL}${path}`, {
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-    credentials: 'include',
-    ...options,
-  })
-
-  const isJson = response.headers.get('content-type')?.includes('application/json')
-  const data = isJson ? await response.json() : null
-
-  if (!response.ok) {
-    const error = new Error(data?.message || 'API request failed')
-    error.status = response.status
-    error.payload = data
-    throw error
-  }
-
-  return data
-}
+import apiClient from '../services/api.js'
 
 export async function getReservations(params = '') {
-  return request(`/reservations${params ? `?${params}` : ''}`)
+  const res = await apiClient.get(`/reservations${params ? `?${params}` : ''}`)
+  return res.data
+}
+
+export async function searchReservations(q = '') {
+  const res = await apiClient.get('/reservations/search', { params: { q } })
+  return res.data
 }
 
 export async function getReservation(reservationId) {
-  return request(`/reservations/${reservationId}`)
+  const res = await apiClient.get(`/reservations/${reservationId}`)
+  return res.data
 }
 
 export async function createReservation(reservationData) {
-  return request('/reservations', {
-    method: 'POST',
-    body: JSON.stringify(reservationData),
-  })
+  const res = await apiClient.post('/reservations', reservationData)
+  return res.data
 }
 
 export async function updateReservation(reservationId, reservationData) {
-  return request(`/reservations/${reservationId}`, {
-    method: 'PUT',
-    body: JSON.stringify(reservationData),
-  })
+  const res = await apiClient.put(`/reservations/${reservationId}`, reservationData)
+  return res.data
 }
 
 export async function cancelReservation(reservationId) {
-  return request(`/reservations/${reservationId}`, {
-    method: 'DELETE',
-  })
+  const res = await apiClient.delete(`/reservations/${reservationId}`)
+  return res.data
+}
+
+export async function checkinReservation(reservationId) {
+  const res = await apiClient.post(`/reservations/${reservationId}/checkin`)
+  return res.data
+}
+
+export async function undoCheckinReservation(reservationId) {
+  const res = await apiClient.post(`/reservations/${reservationId}/undo-checkin`)
+  return res.data
 }

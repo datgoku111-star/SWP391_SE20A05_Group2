@@ -14,6 +14,11 @@ export default function Dashboard() {
           <p>Bạn có thể xem và cập nhật thông tin cá nhân tại đây.</p>
           <Link to="/profile" className="secondary-button">Quản lý hồ sơ</Link>
         </div>
+        <div className="dashboard-card" style={{ marginTop: 16 }}>
+          <h3>Check-in khách</h3>
+          <p>Xác thực thông tin khách hàng theo SĐT/CMND và hoàn tất quy trình check-in.</p>
+          <Link to="/checkin" className="primary-button">Đi đến check-in</Link>
+        </div>
       </div>
     </div>
   )
