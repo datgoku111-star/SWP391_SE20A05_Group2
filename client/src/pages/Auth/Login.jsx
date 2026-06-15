@@ -31,7 +31,21 @@ const Login = () => {
     try {
       const data = await loginAPI({ username, password });
       if (data.token) localStorage.setItem('token', data.token);
-      if (data.account) localStorage.setItem('user', JSON.stringify(data.account));
+      if (data.account) {
+        localStorage.setItem('user', JSON.stringify(data.account));
+      }
+      // set context user via fallback: read from localStorage
+      try {
+        const stored = localStorage.getItem('user')
+        if (stored) {
+          const acct = JSON.parse(stored)
+          // update context if available
+          // (we'll use a safe approach: dispatch after render via custom event)
+          window.dispatchEvent(new CustomEvent('auth:login', { detail: acct }))
+        }
+      } catch (e) {
+        // ignore
+      }
       navigate('/dashboard');
     } catch (err) {
       setError(err?.response?.data?.message || err?.message || 'Đăng nhập thất bại');

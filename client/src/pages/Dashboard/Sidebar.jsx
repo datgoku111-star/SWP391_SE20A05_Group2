@@ -1,13 +1,16 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
+import AuthContext from '../context/AuthContext';
 
 function Sidebar() {
   const navigate = useNavigate();
+  const auth = useContext(AuthContext);
 
   const handleLogout = () => {
-    // Xóa thông tin đăng nhập và điều hướng về trang login
-    localStorage.removeItem('user');
-    navigate('/login');
+    // Xóa thông tin đăng nhập, cập nhật context và điều hướng về trang login
+    try { localStorage.removeItem('user'); localStorage.removeItem('token') } catch (e) {}
+    if (auth?.logout) auth.logout()
+    navigate('/login')
   };
 
   return (
@@ -52,6 +55,20 @@ function Sidebar() {
             </li>
             <li style={{ color: '#888', fontSize: '16px', padding: '10px 14px', borderRadius: '10px' }}>
               👤 Khách Hàng
+            </li>
+            <li>
+              <NavLink to="/profile" style={({ isActive }) => ({
+                color: isActive ? '#38bdf8' : '#fff',
+                backgroundColor: isActive ? 'rgba(56,189,248,0.15)' : 'transparent',
+                padding: '10px 14px',
+                borderRadius: '10px',
+                textDecoration: 'none',
+                fontSize: '16px',
+                fontWeight: isActive ? 700 : 500,
+                transition: 'all 0.2s ease',
+              })}>
+                👤 Hồ Sơ
+              </NavLink>
             </li>
           </ul>
         </nav>

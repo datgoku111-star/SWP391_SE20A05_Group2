@@ -30,6 +30,11 @@ function Sidebar() {
               Billing
             </NavLink>
           </li>
+          <li>
+            <NavLink to="/profile">
+              Profile
+            </NavLink>
+          </li>
         </ul>
       </nav>
     </aside>
