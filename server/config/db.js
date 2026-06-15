@@ -5,10 +5,10 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const config = {
-    user: 'dat1120',          
-    password: '123',
+    user: 'sa',          
+    password: '123456',
     server: 'localhost',
-    database: 'swp_hsrm',
+    database: 'hotel_management',
     port: 1433,
     options: {
         encrypt: true,
