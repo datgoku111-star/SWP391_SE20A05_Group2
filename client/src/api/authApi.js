@@ -1,4 +1,16 @@
-const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000/api'
+import axios from 'axios'
+
+const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:5000/api'
+console.log('AUTH API BASE_URL=', BASE_URL)
+
+const apiClient = axios.create({
+  baseURL: BASE_URL,
+  headers: {
+    'Content-Type': 'application/json',
+  },
+  // Do not send credentials by default to avoid CORS credential restrictions
+  withCredentials: false,
+})
 
 async function request(path, options = {}) {
   const response = await fetch(`${BASE_URL}${path}`, {
@@ -23,11 +35,9 @@ async function request(path, options = {}) {
   return data
 }
 
-export async function login(credentials) {
-  return request('/auth/login', {
-    method: 'POST',
-    body: JSON.stringify(credentials),
-  })
+export async function loginAPI(credentials) {
+  const response = await apiClient.post('/auth/login', credentials)
+  return response.data
 }
 
 export async function register(userData) {

@@ -27,5 +27,5 @@ const connectDB = async () => {
     }
 };
 
-// ĐÂY LÀ DÒNG QUYẾT ĐỊNH: Phải export dạng này thì index.js mới nhận được
+
 export { sql, connectDB };
