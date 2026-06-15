@@ -1,50 +1,29 @@
-const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000/api'
+import axios from 'axios'
 
-async function request(path, options = {}) {
-  const response = await fetch(`${BASE_URL}${path}`, {
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-    credentials: 'include',
-    ...options,
-  })
+const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? '/api'
 
-  const isJson = response.headers.get('content-type')?.includes('application/json')
-  const data = isJson ? await response.json() : null
+const apiClient = axios.create({
+  baseURL: BASE_URL,
+  headers: { 'Content-Type': 'application/json' },
+  withCredentials: true,
+})
 
-  if (!response.ok) {
-    const error = new Error(data?.message || 'API request failed')
-    error.status = response.status
-    error.payload = data
-    throw error
-  }
-
-  return data
+export async function loginAPI(credentials) {
+  const res = await apiClient.post('/auth/login', credentials)
+  return res.data
 }
 
-export async function login(credentials) {
-  return request('/auth/login', {
-    method: 'POST',
-    body: JSON.stringify(credentials),
-  })
+export async function registerAPI(userData) {
+  const res = await apiClient.post('/auth/register', userData)
+  return res.data
 }
 
-export async function register(userData) {
-  return request('/auth/register', {
-    method: 'POST',
-    body: JSON.stringify(userData),
-  })
+export async function logoutAPI() {
+  const res = await apiClient.post('/auth/logout')
+  return res.data
 }
 
-export async function logout() {
-  return request('/auth/logout', {
-    method: 'POST',
-  })
-}
-
-export async function refreshToken() {
-  return request('/auth/refresh', {
-    method: 'POST',
-  })
+export async function refreshTokenAPI() {
+  const res = await apiClient.post('/auth/refresh')
+  return res.data
 }

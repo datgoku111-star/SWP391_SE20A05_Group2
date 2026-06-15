@@ -5,10 +5,10 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const config = {
-    user: 'dat1120',          
-    password: '123',
+    user: 'sa',          
+    password: '123456',
     server: 'localhost',
-    database: 'swp_hsrm',
+    database: 'hotel_management',
     port: 1433,
     options: {
         encrypt: true,
@@ -19,7 +19,7 @@ const config = {
 const connectDB = async () => {
     try {
         const pool = await sql.connect(config);
-        console.log(' Đã kết nối thành công tới SQL Server (swp_hsrm)!');
+        console.log(' Đã kết nối thành công tới SQL Server (hotel_management)!');
         return pool;
     } catch (err) {
         console.error(' Lỗi kết nối SQL Server:', err.message);
@@ -27,5 +27,5 @@ const connectDB = async () => {
     }
 };
 
-// ĐÂY LÀ DÒNG QUYẾT ĐỊNH: Phải export dạng này thì index.js mới nhận được
+
 export { sql, connectDB };
